@@ -143,3 +143,7 @@ This is a source-only release candidate. Public binary redistribution and long-d
 
 
 CamWall original source is licensed under GPL-3.0-only; see [LICENSE](LICENSE). Dependencies are installed separately from their upstream package repositories and retain their own terms. No third-party wheel, runtime, installer or AppImage is distributed with this source package. Local builds are not approved for redistribution.
+
+## Online installers (preview)
+
+See [online package instructions](packaging/online/README.md). Online packages require Python 3.12/3.13 and internet on first launch. Linux also requires squashfs-tools and system Qt prerequisites. Frozen/offline distributions remain under review.
