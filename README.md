@@ -8,6 +8,8 @@ Manage multiple NVRs, watch up to 16 cameras at once, arrange custom presets, an
 
 
 
+![CamWall monitor showing a 4x4 grid of synthetic video streams](docs/screenshots/monitor.png)
+
 ## Features
 
 - Multi-recorder monitoring: Dahua RTSP and experimental DVRIP/Xiongmai support.
@@ -74,10 +76,14 @@ No installer or binary is publicly published at this stage.
 Open **Recorders → Add NVR**. Enter the recorder IP or hostname (without a URL or port), select its protocol, enter your authorized account credentials, and specify the first channel and channel count.
 
 
+![Add NVR dialog](docs/screenshots/add-nvr.png)
+
 Use **Test connection** to check service reachability. This does not verify login or video playback. Enable the remember-password option only on a trusted computer if you want credentials restored after restarting.
 
 ### 2. Manage your recorders
 
+
+![Recorder management screen with demonstration recorders](docs/screenshots/recorders.png)
 
 Use **Edit** to update a recorder or **Monitor** to view its channels. Search and bulk selection help manage larger inventories. Deleting a recorder removes it from the local configuration only.
 
@@ -92,10 +98,14 @@ Camera Sources supports search, collapsing recorder groups and dragging channels
 In the Monitor sidebar, select **Presets → New**. Choose a grid, arrange camera channels from the source list, name the preset and save it. Presets can contain cameras from different recorders.
 
 
+![Inline preset editor](docs/screenshots/preset.png)
+
 ### 5. Set up automatic rotation
 
 Open **Playlist** in the Monitor toolbar. Select the current view, all cameras or selected presets, configure their order and choose an interval (5–30 minutes). Enable **Auto rotate** to start paging automatically.
 
+
+![Rotation playlist dialog](docs/screenshots/playlist.png)
 
 ### 6. Import or export configuration
 
@@ -103,6 +113,10 @@ Open **Recorders → Import → Excel template** to get an editable workbook. Fi
 
 
 Use **Recorders → Export** to save recorders/cameras and presets/rotation as an Excel workbook. Credentials are excluded unless explicitly selected. **Excel passwords are plaintext:** keep these files private. Legacy .camwall backups remain importable with their original passphrase.
+
+| Import configuration | Export Excel |
+| --- | --- |
+| ![Import configuration dialog](docs/screenshots/import.png) | ![Export Excel dialog](docs/screenshots/export.png) |
 
 If Windows refuses to overwrite a workbook, close it in Excel and click **Retry**, or choose **Save As**.
 
