@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.xlsx
+*.xls
+*.csv
+*.db
+*.sqlite*
+.env
+.env.*
+secrets.json
+config.local.*
+*.log
+!examples/cameras.example.csv
+
+# Local build output
+/build/
+/dist/
+
+# Generated release candidates and local workspace backups
+/build-*/
+/dist-*/
+*.camwall
