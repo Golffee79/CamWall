@@ -10,6 +10,7 @@ using System.Runtime.InteropServices;
 static class Launcher {
     [DllImport("shell32.dll", CharSet=CharSet.Unicode)]
     static extern int SetCurrentProcessExplicitAppUserModelID(string id);
+    static readonly object logLock = new object();
     static string root = AppDomain.CurrentDomain.BaseDirectory;
     static string script = Path.Combine(root, "packaging", "online", "bootstrap.py");
     static int Run(string version, string args, Action<string> output) {
@@ -47,7 +48,7 @@ static class Launcher {
                 try {
                     await Task.Run(()=>{
                         Action<string> report=line=>{
-                            File.AppendAllText(log,line+Environment.NewLine);
+                            lock(logLock) File.AppendAllText(log,line+Environment.NewLine);
                             if(!form.IsDisposed)form.BeginInvoke((Action)(()=>status.Text=line));
                         };
                         string version=null;

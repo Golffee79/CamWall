@@ -27,7 +27,10 @@ jobs:
           Copy-Item packaging/online/* "$stage/payload/packaging/online" -ErrorAction Stop
           Copy-Item packaging/online/setup.nsi "$stage"
           $csc = "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-          & $csc /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /win32icon:packaging/online/camwall.ico /out:"$stage/payload/CamWall.exe" packaging/online/launcher.cs
+          $source = (Resolve-Path packaging/online/launcher.cs).Path
+          $icon = (Resolve-Path packaging/online/camwall.ico).Path
+          $exe = Join-Path $stage 'payload\CamWall.exe'
+          & $csc /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll "/win32icon:$icon" "/out:$exe" $source
           if ($LASTEXITCODE) { throw 'Launcher compilation failed' }
           python -c "from pathlib import Path; from scripts.build_installer import uninstall_commands; p=Path('build-online'); (p/'uninstall.nsh').write_text(uninstall_commands(p/'payload'),encoding='utf-8')"
           if ($LASTEXITCODE) { throw 'Manifest failed' }
