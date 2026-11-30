@@ -24,6 +24,13 @@ def main():
         subprocess.check_call([str(python), "-m", "pip", "--isolated", "install", "--index-url", "https://pypi.org/simple", "--only-binary=:all:", "--no-binary=python-dvr", "-r", str(requirements)])
         subprocess.check_call([str(python), "-m", "pip", "check"])
         marker.touch()
+    if sys.argv[1:] == ["--prepare"]:
+        return 0
+    if sys.argv[1:] == ["--launch"]:
+        if os.name == "nt":
+            python = env / "Scripts/pythonw.exe"
+        subprocess.Popen([str(python), "-m", "camwall"], cwd=source)
+        return 0
     return subprocess.call([str(python), "-m", "camwall", *sys.argv[1:]], cwd=source)
 
 if __name__ == "__main__":

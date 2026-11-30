@@ -1,0 +1,56 @@
+name: Windows desktop acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/windows-desktop-launcher]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      CAMWALL_SOAK: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile GUI launcher and installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $PWD 'build-online'
+          New-Item -ItemType Directory -Force "$stage/payload/packaging/online" | Out-Null
+          Copy-Item camwall "$stage/payload" -Recurse
+          Copy-Item LICENSE,THIRD_PARTY_NOTICES.md "$stage/payload"
+          Copy-Item packaging/online/* "$stage/payload/packaging/online" -ErrorAction Stop
+          Copy-Item packaging/online/setup.nsi "$stage"
+          $csc = "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+          & $csc /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /win32icon:packaging/online/camwall.ico /out:"$stage/payload/CamWall.exe" packaging/online/launcher.cs
+          if ($LASTEXITCODE) { throw 'Launcher compilation failed' }
+          python -c "from pathlib import Path; from scripts.build_installer import uninstall_commands; p=Path('build-online'); (p/'uninstall.nsh').write_text(uninstall_commands(p/'payload'),encoding='utf-8')"
+          if ($LASTEXITCODE) { throw 'Manifest failed' }
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $nsis)) { choco install nsis -y --no-progress; if ($LASTEXITCODE) { throw 'NSIS install failed' } }
+          Push-Location $stage
+          & $nsis /V3 setup.nsi
+          if ($LASTEXITCODE) { throw 'Installer compilation failed' }
+          Pop-Location
+      - name: Native installer and GUI acceptance
+        shell: pwsh
+        run: |
+          $target = 'C:\CamWallDesktopAcceptance'
+          $p = Start-Process (Resolve-Path build-online/CamWall-Online-Setup.exe) -ArgumentList '/S',"/D=$target" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Install failed' }
+          if (!(Test-Path "$target\CamWall.exe")) { throw 'Missing executable' }
+          $p = Start-Process "$target\CamWall.exe" -ArgumentList '--offline-smoke' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "GUI acceptance failed: $($p.ExitCode)" }
+          Set-Content "$target\keep-user-data.txt" 'preserve'
+          $p = Start-Process "$target\Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Uninstall failed' }
+          if (!(Test-Path "$target\keep-user-data.txt") -or (Test-Path "$target\CamWall.exe")) { throw 'Uninstall preservation failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-desktop-accepted
+          path: build-online/CamWall-Online-Setup.exe

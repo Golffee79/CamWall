@@ -4701,6 +4701,9 @@ def main() -> int:
         QStandardPaths.setTestModeEnabled(True)
         if default_profile_path().exists():
             return 2  # Never start a smoke test with a saved camera inventory.
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("CamWall.Desktop")
     app = QApplication([sys.argv[0]] if smoke else sys.argv)
     app.setApplicationVersion(__version__)
     app.setWindowIcon(app_icon())

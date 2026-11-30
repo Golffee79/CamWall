@@ -118,7 +118,10 @@ class DVRIPVideoWorker(QThread):
                     else:
                         argv = [sys.executable, "--dvrip-worker"]
                 else:
-                    argv = [sys.executable, "-m", "camwall.dvrip_worker"]
+                    python = sys.executable
+                    if os.name == "nt" and python.lower().endswith("pythonw.exe"):
+                        python = os.path.join(os.path.dirname(python), "python.exe")
+                    argv = [python, "-m", "camwall.dvrip_worker"]
                 width, height = self._width, self._height
                 worker_input = {
                     "host": self._host,
