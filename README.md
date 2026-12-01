@@ -151,9 +151,9 @@ See [performance](docs/PERFORMANCE.md), [stream recovery](docs/STREAM_RECOVERY.m
 
 ## License and release status
 
-See [third-party notices](THIRD_PARTY_NOTICES.md) and [codec build instructions](docs/CODEC_BUILD.md). Public binary distribution remains blocked pending license and native-component review.
+See [third-party notices](THIRD_PARTY_NOTICES.md) and [codec build instructions](docs/CODEC_BUILD.md). Frozen/offline binary distribution remains blocked pending license and native-component review. Source-based online installers are available as previews.
 
-This is a source-only release candidate. Public binary redistribution and long-duration hardware validation remain separate release gates.
+Frozen/offline binary redistribution and long-duration hardware validation remain separate release gates.
 
 
 CamWall original source is licensed under GPL-3.0-only; see [LICENSE](LICENSE). Dependencies are installed separately from their upstream package repositories and retain their own terms. No third-party wheel, runtime, installer or AppImage is distributed with this source package. Local builds are not approved for redistribution.
