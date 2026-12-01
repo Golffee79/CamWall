@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CamWall
+Comment=Local CCTV wall viewer
+Exec=camwall
+Icon=camwall
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=true
