@@ -1,5 +1,7 @@
 # CamWall
 
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Golffee79)
+
 **A lightweight, local-first CCTV wall viewer for Windows and Linux.**
 
 Manage multiple NVRs, watch up to 16 cameras at once, arrange custom presets, and rotate through camera pages on a dedicated monitoring display.
