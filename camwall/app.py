@@ -12,8 +12,8 @@ import time
 from dataclasses import dataclass, replace
 from urllib.parse import urlsplit
 
-from PyQt6.QtCore import Qt, QTimer, QEvent, QRectF
-from PyQt6.QtGui import QCloseEvent, QShortcut, QKeySequence, QPainter, QColor
+from PyQt6.QtCore import Qt, QTimer, QEvent, QRectF, QUrl
+from PyQt6.QtGui import QCloseEvent, QShortcut, QKeySequence, QPainter, QColor, QDesktopServices
 from PyQt6.QtWidgets import (
     QApplication, QComboBox, QDialog, QHBoxLayout, QLabel,
     QLineEdit, QMainWindow, QPushButton, QSpinBox, QVBoxLayout, QWidget,
@@ -62,6 +62,8 @@ from .workspace_excel import is_workspace_excel, read_workspace_excel, write_wor
 from .workspace_io import (build_workspace, write_workspace, read_workspace,
                            is_workspace_file, plan_merge, commit_merge, is_encrypted_workspace,
                            read_encrypted_workspace, write_encrypted_workspace)
+
+SPONSORS_URL = "https://github.com/sponsors/Golffee79"
 
 MAX_ACTIVE = 16
 MAX_PARALLEL_CONNECTS = 4
@@ -1092,12 +1094,23 @@ class CamWallWindow(QMainWindow):
         content_width = dialog.width() - layout.contentsMargins().left() - layout.contentsMargins().right()
         details.ensurePolished()
         details.setMinimumHeight(details.heightForWidth(content_width) + 8)
+        support = QPushButton("Support development")
+        support.setToolTip("Optional sponsorship via GitHub Sponsors (opens your browser)")
+        support.setObjectName("supportDevelopment")
+        support.clicked.connect(lambda: self._open_sponsors(dialog))
+        layout.addWidget(support)
         close = QPushButton("Close")
         close.clicked.connect(dialog.accept)
         layout.addWidget(close)
         layout.activate()
         dialog.adjustSize()
         dialog.exec()
+
+    def _open_sponsors(self, parent: QWidget) -> None:
+        """Open sponsorship only after an explicit click; never send app data."""
+        if not QDesktopServices.openUrl(QUrl(SPONSORS_URL)):
+            QMessageBox.warning(parent, "Support development",
+                                "Could not open your browser. Visit " + SPONSORS_URL)
 
     def _switch_view(self, view: str) -> None:
         """Switch primary modes without dropping active camera sessions."""

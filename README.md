@@ -1,5 +1,7 @@
 # CamWall
 
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Golffee79)
+
 **A lightweight, local-first CCTV wall viewer for Windows and Linux.**
 
 Manage multiple NVRs, watch up to 16 cameras at once, arrange custom presets, and rotate through camera pages on a dedicated monitoring display.
@@ -161,3 +163,9 @@ CamWall original source is licensed under GPL-3.0-only; see [LICENSE](LICENSE). 
 ## Online installers (preview)
 
 See [online package instructions](packaging/online/README.md). Online packages require Python 3.12/3.13 and internet on first launch. Linux also requires squashfs-tools and system Qt prerequisites. Frozen/offline distributions remain under review.
+
+## Support development
+
+CamWall is free and open source. If you find it useful, you can support its continued development, maintenance, testing and documentation through [GitHub Sponsors](https://github.com/sponsors/Golffee79).
+
+Sponsorship is entirely optional. All CamWall features remain available to everyone without payment.
